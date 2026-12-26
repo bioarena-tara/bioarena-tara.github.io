@@ -4,8 +4,11 @@ var U="https://script.google.com/macros/s/AKfycbxvexjDRNOlkS5X69sM3-Q34eHEGs53IS
 function cagir(f,a){return fetch(U,{method:"POST",credentials:"omit",body:JSON.stringify({f:f,a:a})}).catch(function(){throw new Error("Bağlantı kurulamadı. İnternetini kontrol edip yeniden dene.")}).then(function(r){return r.text()}).then(function(t){var o;try{o=JSON.parse(t)}catch(e){throw new Error(/simultaneous|e[sş] ?zamanl/i.test(t)?"simultaneous":"Sunucu yanıt vermedi, yeniden dene.")}if("e" in o)throw new Error(o.e);return o.r})}
 function yap(ok,no){return new Proxy({},{get:function(_,k){if(k==="withSuccessHandler")return function(f){return yap(f,no)};if(k==="withFailureHandler")return function(f){return yap(ok,f)};if(k==="withUserObject")return function(){return yap(ok,no)};return function(){cagir(k,[].slice.call(arguments)).then(function(r){if(ok)ok(r)},function(e){if(no)no(e);else console.error(e)})}}})}
 window.google={script:{run:yap()}};
-function ac(){d.textContent="BioArena açılıyor…";cagir("_sayfa",[/[?&]p=ogretmen/.test(location.search)?"ogretmen":""]).then(function(h){
-h=h.replace(/<head>/i,function(){return '<head><title>BioArena</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-title" content="BioArena"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#2F431B"><link rel="apple-touch-icon" href="'+ik+'"><link rel="icon" href="'+ik+'">'});
-document.open();document.write(h);document.close()}).catch(function(e){d.innerHTML='<p></p><button>Yeniden dene</button>';d.firstChild.textContent=e.message;d.lastChild.onclick=ac})}
+var bitti=0;
+/* yanıt kaybolursa kendiliğinden yeniden sorar, ilk gelen yanıt açılır */
+function ac(n){n=n||1;var gec=0,z=setTimeout(function(){if(bitti)return;gec=1;if(n<4)ac(n+1);else hata(new Error("Sunucu yanıt vermedi. İnternetini kontrol edip yeniden dene."))},n<2?10000:15000);d.textContent=n<2?"BioArena açılıyor…":"Biraz uzun sürdü, yeniden deneniyor…";cagir("_sayfa",[/[?&]p=ogretmen/.test(location.search)?"ogretmen":""]).then(function(h){
+if(bitti)return;bitti=1;clearTimeout(z);h=h.replace(/<head>/i,function(){return '<head><title>BioArena</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="apple-mobile-web-app-title" content="BioArena"><meta name="mobile-web-app-capable" content="yes"><meta name="theme-color" content="#2F431B"><link rel="apple-touch-icon" href="'+ik+'"><link rel="icon" href="'+ik+'">'});
+document.open();document.write(h);document.close()}).catch(function(e){clearTimeout(z);if(bitti||gec)return;if(n<4)setTimeout(function(){ac(n+1)},1500);else hata(e)})}
+function hata(e){d.innerHTML='<p></p><button>Yeniden dene</button>';d.firstChild.textContent=e.message;d.lastChild.onclick=function(){ac()}}
 ac()})()
 </script></body></html>
