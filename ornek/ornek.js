@@ -2,6 +2,7 @@
 (function(){
 var P=new URLSearchParams(location.search),ne=P.get('ornek');if(!ne)return;
 var F0=window.fetch;window.fetch=function(u){if(/script\.google/.test(String(u&&u.url||u))&&ne!=='telefon')return new Promise(function(){});return F0.apply(this,arguments)};
+if(window.top!==window)setInterval(function(){document.documentElement.style.scrollbarWidth='none'},500);
 /* örnekte yapılan ayar bu cihazdaki gerçek paneli değiştirmesin */
 var AN={};try{['btTahta','btTur','btAn','btSes','cy_ad','tsq_g','ba_lv'].forEach(function(k){AN[k]=localStorage.getItem(k)});var geri=function(){Object.keys(AN).forEach(function(k){if(localStorage.getItem(k)!==AN[k]){if(AN[k]===null)localStorage.removeItem(k);else localStorage.setItem(k,AN[k])}})};setInterval(geri,400);addEventListener('pagehide',geri)}catch(e){}
 var SO=[['Which organ makes bile?',['Stomach','Liver','Heart','Lung'],1],['Where does most absorption happen?',['Mouth','Large intestine','Small intestine','Oesophagus'],2],['Which molecule carries genetic information?',['DNA','Glucose','Starch','Water'],0],['Which enzyme breaks down starch?',['Pepsin','Lipase','Insulin','Amylase'],3],['Where is ATP mainly made?',['Nucleus','Mitochondrion','Ribosome','Cell wall'],1]];
@@ -46,7 +47,7 @@ function ogrenci(){var G=function(d){return new Date(Date.now()+d*864e5).toISOSt
   if(f==='yrSor')return setTimeout(function(){ok({d:'disi',kal:5,a:'Bu soru uygulama kullanımıyla ilgili değil. Hâlâ 5 hakkın var, soru sorabilirsin.'})},400)};
  S.token='ornek';S.exp=Date.now()+9e9;S.home=ev;
  function sor(){var q=SO[i];S.hw={id:'a',ad:'Digestive System Quiz'};S.ex={max:2,used:0,cost:10};renderQ({i:i+1,n:SO.length,points:20,gold:i===2,remaining:60,time:60,type:'mcq',question:q[0],options:q[1]});window.onbeforeunload=null}
- function bit(){showResult({score:dg*20,status:'Tamam',C:dg,W:SO.length-dg,B:0,P:0,delta:dg*10,credits:1240+dg*10,title:{name:'Enzyme Expert'},weak:dg<5?['Digestion']:[],open:true,review:SO.map(function(q,j){return{i:j+1,r:ce[j]===q[2]?'C':'W',got:ce[j]===q[2]?20:0,points:20,type:'mcq',question:q[0],options:q[1],correct:q[2],your:ce[j]}})},'Digestive System Quiz')}
+ function bit(){showResult({score:dg*20,status:'Tamam',C:dg,W:SO.length-dg,B:0,P:0,credit:dg*10-(SO.length-dg)*5,credits:1240+dg*10-(SO.length-dg)*5,title:{name:'Enzyme Expert'},weak:dg<5?['Digestion']:[],open:true,review:SO.map(function(q,j){return{i:j+1,r:ce[j]===q[2]?'C':'W',got:ce[j]===q[2]?20:0,points:20,type:'mcq',question:q[0],options:q[1],correct:q[2],your:ce[j]}})},'Digestive System Quiz')}
  window.openHw=function(){i=0;dg=0;ce=[];sor()};window.openResult=function(){dg=4;ce=SO.map(function(q,j){return j===3?0:q[2]});bit()};window.send=function(v){stopQTimer();ce[i]=v;if(v===SO[i][2])dg++;S.busy=true;setTimeout(function(){S.busy=false;if(++i<SO.length)sor();else bit()},350)};window.logout=function(){renderHome()};window.showHome=function(){stopQTimer();renderHome()};
  serit('Örnek ekran · Start’a bas, ödevi çöz');renderHome()}
 })();
