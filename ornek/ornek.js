@@ -4,7 +4,7 @@ var P=new URLSearchParams(location.search),ne=P.get('ornek');if(!ne)return;
 var F0=window.fetch;window.fetch=function(u){if(/script\.google/.test(String(u&&u.url||u))&&ne!=='telefon')return new Promise(function(){});return F0.apply(this,arguments)};
 if(window.top!==window)setInterval(function(){document.documentElement.style.scrollbarWidth='none'},500);
 /* örnekte yapılan ayar bu cihazdaki gerçek paneli değiştirmesin */
-var AN={};try{['btTahta','btTur','btAn','btSes','cy_ad','tsq_g','ba_lv'].forEach(function(k){AN[k]=localStorage.getItem(k)});var geri=function(){Object.keys(AN).forEach(function(k){if(localStorage.getItem(k)!==AN[k]){if(AN[k]===null)localStorage.removeItem(k);else localStorage.setItem(k,AN[k])}})};setInterval(geri,400);addEventListener('pagehide',geri)}catch(e){}
+var AN={};try{['btTahta','btTur','btAn','btSes','cy_ad','tsq_g','ba_lv','ilk5'].forEach(function(k){AN[k]=localStorage.getItem(k)});var geri=function(){Object.keys(AN).forEach(function(k){if(localStorage.getItem(k)!==AN[k]){if(AN[k]===null)localStorage.removeItem(k);else localStorage.setItem(k,AN[k])}})};setInterval(geri,400);addEventListener('pagehide',geri)}catch(e){}
 var SO=[['Which organ makes bile?',['Stomach','Liver','Heart','Lung'],1],['Where does most absorption happen?',['Mouth','Large intestine','Small intestine','Oesophagus'],2],['Which molecule carries genetic information?',['DNA','Glucose','Starch','Water'],0],['Which enzyme breaks down starch?',['Pepsin','Lipase','Insulin','Amylase'],3],['Where is ATP mainly made?',['Nucleus','Mitochondrion','Ribosome','Cell wall'],1]];
 var AD=['Ada Yıldız','Can Demir','Deniz Aksoy','Ece Koral','Mert Tuna','Lara Ergin','Kaan Işık','Zeynep Ulu','Ege Barlas','Defne Sarı'],TUR=20000,SN=10;
 function an(){var t=Date.now(),n=Math.floor(t/TUR),b=n*TUR+3000;return{t:t,n:n,i:n%SO.length,bas:b,bit:b+SN*1000,s:SO[n%SO.length]}}
@@ -23,12 +23,14 @@ function serit(t){var d=document.createElement('div');d.textContent=t;d.style.cs
 function kur(){if(P.get('tahta')==='1'){document.documentElement.classList.add('tahta')}else if(P.get('tahta')==='0')document.documentElement.classList.remove('tahta');btTahta();window.yrTur=function(){};
  if(ne==='ogrenci')ogrenci();else ogretmen()}
 function bekle(x,ms){return new Promise(function(ok){setTimeout(function(){ok(x)},ms||350)})}
-function ogretmen(){var OG={'9':['9D','9E','9F'],'10':['10A','10B'],'HZA':['HZA']};
+function ogretmen(){var DP=null,OG={'9':['9D','9E','9F'],'10':['10A','10B'],'HZA':['HZA']};
  window.run=function(f){var a=[].slice.call(arguments,2);
   if(f==='teacherHome'){var c=OG[a[0]]||['9D'];return bekle({classes:c.map(function(x){return{sube:x,n:24}}),homeworks:[{id:'o1',ad:'Digestive System Quiz',subeler:c.join(', '),bas:'28.12 08:00',bit:'30.12 22:00',n:10,durum:'Yayında'},{id:'o2',ad:'Cell Respiration',subeler:c[0],bas:'02.01 08:00',bit:'05.01 22:00',n:12,durum:'Taslak'}]})}
   if(f==='todayData')return bekle({bk:'bugün 08:10',list:[{k:'open',p:1,t:'Digestive System Quiz sürüyor',s:'24 öğrenciden 17’si bitirdi',pct:71},{k:'msg',p:2,t:'2 yeni öğrenci mesajı',s:'Ada ve Can cevap bekliyor'},{k:'end',p:3,t:'Enzymes ödevi bitti',s:'Sınıf ortalaması 82'}]});
   if(f==='ozInit'){var l=[];(OG[a[0]]||['9D']).forEach(function(s,j){AD.slice(j*3,j*3+4).forEach(function(x,k){l.push({sube:s,ad:x,no:String(100+j*10+k)})})});return bekle({l:l,son:[]})}
   if(f==='dokCalisma'){var r={};(a[0]||[]).forEach(function(k){r[k.k]=SO.concat(SO).map(function(q){return{q:q[0],o:q[1],a:q[2],e:'The right answer is '+q[1][q[2]]+'.'}})});return bekle(r)}
+  if(f==='dersProg'){if(a[0])DP=a[0];else if(!DP){DP={p:{},k:{'10A':'10:energy'}};DP.p[new Date().getDay()]={1:'9D',3:'10A',6:'9F'}}return bekle({p:DP.p,k:DP.k,s:['HZA','9D','9E','9F','10A','10B','10İ','10J','10K']})}
+  if(f==='ilk5Veri'){var v={};(a[0]||[]).forEach(function(c){v[c]=/^10/.test(c)?{k:{},e:{}}:{k:{'9:enzymes':[42,90],'9:carbs':[60,95],'9:inorganic':[70,92]},e:{}}});return bekle(v)}
   if(f==='yrAc')return bekle({l:[{id:'tahtamod',q:'Tahtada yansıma oluyor, ne yapmalıyım?',a:'Üst çubuktaki Tahta modu’na bas.',s:[['#hdrTh','Tahta modu’na bas']]},{id:'rapor',q:'Ödev sonuçlarını nerede görürüm?',a:'Diğer araçlar’da Raporlar’a bas.',s:[['#vLevel .grid3','Önce sınıf düzeyine bas'],['.kpt|Diğer araçlar','Diğer araçlar’ı aç'],['.tool|Raporlar','Raporlar’a bas']]}],ist:[],os:[['Şifremi nasıl değiştiririm?',4]]});
   if(f==='yrSor')return bekle({d:'ok',a:'Bu bir örnek ekran. Gerçek panelde sorunu burada yanıtlarım.',s:[]});
   if(/^(lockAlerts|teacherMessages|introLeft|onSayi|yrSay|zmBadge|teacherCheck|dokInit|dokKutu)/.test(f))return new Promise(function(){});
