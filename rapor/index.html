@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Öğrenci raporu</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--y:#1F5B45;--m:#1D2A24;--s:#5B6B63;--z:#F3F6F4}
+*{box-sizing:border-box}body{margin:0;background:var(--z);color:var(--m);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{background:var(--y);color:#fff;padding:22px 18px}header>div,main{max-width:900px;margin:0 auto}
+h1{font-size:23px;line-height:1.3;margin:0}header p{margin:6px 0 0;opacity:.92}
+main{padding:18px}.k{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:0 0 16px}.k p{margin:0;flex:1 1 260px;color:var(--s)}.k[hidden]{display:none}
+.b{appearance:none;border:0;border-radius:10px;background:var(--y);color:#fff;font-family:inherit;font-weight:700;font-size:17px;padding:13px 22px;cursor:pointer}.b:focus-visible{outline:3px solid #E0A93B;outline-offset:3px}
+canvas{display:block;width:100%;height:auto;background:#fff;margin:0 0 14px;box-shadow:0 1px 5px rgba(20,40,30,.18)}
+#d{padding:34px 0;text-align:center;color:var(--s);font-size:18px}footer{color:var(--s);font-size:15px;padding:8px 0 34px}
+</style></head><body>
+<header><div><h1 id="h">Öğrenci raporu</h1><p id="q"></p></div></header>
+<main><div class="k" id="k" hidden><p>Sayfaları iki parmağınızla büyütebilirsiniz.</p><button class="b" id="i">PDF olarak indir</button></div><div id="d" role="status">Rapor açılıyor…</div><div id="s"></div><footer>Emre İlter, ODTÜ GVO Lisesi Biyoloji Öğretmeni</footer></main>
+<script>
+(function(){
+var U="https://script.google.com/macros/s/AKfycbxvexjDRNOlkS5X69sM3-Q34eHEGs53IS8BO_fxsWuJrDOXtn6qhk-bSJQJbbdT5iL5mQ/exec?api=1",$=function(i){return document.getElementById(i)},T=(/^#([a-f0-9]{64})$/.exec(location.hash)||[])[1];
+function sor(f,a){return fetch(U,{method:"POST",credentials:"omit",body:JSON.stringify({f:f,a:a})}).then(function(r){return r.text()}).then(function(t){var o;try{o=JSON.parse(t)}catch(e){throw new Error("yine")}if("e" in o){var h=new Error(o.e);h.son=!/simultaneous|e[sş] ?zamanl/i.test(o.e);throw h}return o.r})}
+function dene(f,a,n){return sor(f,a).catch(function(e){if(e.son||n<1)throw e;return new Promise(function(r){setTimeout(r,1800)}).then(function(){return dene(f,a,n-1)})})}
+function hata(m,y){$("d").innerHTML='<p></p>'+(y?'<button class="b">Yeniden dene</button>':'');$("d").firstChild.textContent=m;if(y)$("d").lastChild.onclick=ac}
+/* rapor en az 4 saniye ekranda kalınca görüldü sayılır */
+function say(){var g=0,z=setInterval(function(){if(document.visibilityState!=="visible")return;if(++g<4)return;clearInterval(z);dene("vlBakti",[T],3).catch(function(){})},1000)}
+function kut(u){return new Promise(function(r,x){var s=document.createElement("script");s.src=u;s.onload=r;s.onerror=x;document.head.appendChild(s)})}
+async function ciz(b){var V="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";await kut(V+"pdf.min.js");pdfjsLib.GlobalWorkerOptions.workerSrc=V+"pdf.worker.min.js";var p=await pdfjsLib.getDocument({data:b}).promise,w=Math.min(1700,Math.max(1100,$("s").clientWidth*Math.min(3,devicePixelRatio||1)));
+ for(var i=1;i<=p.numPages;i++){var g=await p.getPage(i),v=g.getViewport({scale:1}),c=document.createElement("canvas");v=g.getViewport({scale:w/v.width});c.width=Math.round(v.width);c.height=Math.round(v.height);c.setAttribute("role","img");c.setAttribute("aria-label","Rapor, sayfa "+i+" / "+p.numPages);await g.render({canvasContext:c.getContext("2d"),viewport:v}).promise;$("s").appendChild(c);if(i===1)$("d").hidden=true}}
+function ac(){$("d").hidden=false;$("d").textContent="Rapor açılıyor…";if(!T)return hata("Bu bağlantı eksik görünüyor. Lütfen maildeki “Raporu görüntüle” tuşuna yeniden basın.");
+ dene("vlAc",[T],3).then(function(r){$("h").textContent=r.ad;$("q").textContent=r.quiz+(r.t?" · "+r.t:"");var x=atob(r.pdf),b=new Uint8Array(x.length);for(var i=0;i<x.length;i++)b[i]=x.charCodeAt(i);
+  var u=URL.createObjectURL(new Blob([b],{type:"application/pdf"}));$("k").hidden=false;$("i").onclick=function(){var a=document.createElement("a");a.href=u;a.download="Rapor_"+r.ad.replace(/\s+/g,"_")+".pdf";document.body.appendChild(a);a.click();a.remove()};say();
+  return ciz(b.slice()).catch(function(){if(!$("s").firstChild){$("d").hidden=false;$("d").textContent="Rapor burada gösterilemedi. Yukarıdaki tuşla PDF olarak indirebilirsiniz."}})}).catch(function(e){e.son?hata(e.message):hata("Rapora şu an ulaşılamadı. İnternet bağlantınızı kontrol edip yeniden deneyin.",1)})}
+ac()})()
+</script></body></html>
